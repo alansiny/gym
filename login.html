@@ -5,30 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Login — PulseFit Gym</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <header class="site-header">
     <div class="brand">
-      <img src="https://via.placeholder.com/60x60?text=Logo" alt="Logo" class="logo">
-      <h1>PulseFit Gym</h1>
+      <img src="images/l.jpg" alt="PulseFit Logo" class="logo">
+      <div class="brand-text">
+        <h1>PULSE FIT <span class="gym-text">GYM</span></h1>
+        <p class="tagline">Member Login</p>
+      </div>
     </div>
     <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="facilities.html">Facilities</a>
-      <a href="plans.html">Membership Plans</a>
-      <a href="contact.html">Contact</a>
-      <a href="signup.html" class="cta">Sign Up</a>
+      <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+      <a href="facilities.html" class="nav-link"><i class="fas fa-dumbbell"></i> Facilities</a>
+      <a href="plans.html" class="nav-link"><i class="fas fa-credit-card"></i> Plans</a>
+      <a href="contact.html" class="nav-link"><i class="fas fa-phone"></i> Contact</a>
+      <a href="signup.html" class="cta"><i class="fas fa-user-plus"></i> Sign Up</a>
     </nav>
+    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
   </header>
 
   <main class="container narrow">
-    <h2>Member login</h2>
-    <form class="form" onsubmit="return login(event);">
-      <label>Email<input type="email" id="email" required></label>
-      <label>Password<input type="password" id="password" required></label>
-      <button class="btn" type="submit">Login</button>
-    </form>
-    <p id="login-message" style="color:red; margin-top:10px;"></p>
+    <div class="login-card">
+      <div class="login-header">
+        <h2><i class="fas fa-sign-in-alt"></i> Member Login</h2>
+        <p>Welcome back! Please sign in to your account.</p>
+      </div>
+
+      <form class="form" onsubmit="return login(event);">
+        <div class="form-group">
+          <label for="email">
+            <i class="fas fa-envelope"></i>
+            Email Address
+          </label>
+          <input type="email" id="email" required placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label for="password">
+            <i class="fas fa-lock"></i>
+            Password
+          </label>
+          <input type="password" id="password" required placeholder="Enter your password">
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i>
+          Sign In
+        </button>
+      </form>
+
+      <div id="login-message" class="message"></div>
+
+      <div class="login-footer">
+        <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+        <p><a href="#" onclick="showForgotPassword()">Forgot your password?</a></p>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -42,6 +83,13 @@
       const email = document.getElementById("email").value;
       const password = document.getElementById("password").value;
       const message = document.getElementById("login-message");
+      const loginBtn = document.getElementById("loginBtn");
+
+      // Show loading state
+      loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+      loginBtn.disabled = true;
+      message.textContent = '';
+      message.className = 'message';
 
       try {
         const res = await fetch("http://localhost:5000/api/login", {
@@ -53,20 +101,51 @@
         const data = await res.json();
 
         if (res.ok && data.success) {
-          message.style.color = "green";
-          message.textContent = "Welcome " + data.user.EMAIL;
-          // Optionally redirect
-          // window.location.href = "dashboard.html";
+          message.className = 'message success';
+          message.textContent = "Welcome back, " + (data.user.FULL_NAME || data.user.EMAIL) + "!";
+
+          // Store user data in localStorage
+          localStorage.setItem('gymUserData', JSON.stringify(data.user));
+          localStorage.setItem('authToken', 'demo-token-' + Date.now());
+
+          // Update button to show success
+          loginBtn.innerHTML = '<i class="fas fa-check"></i> Success!';
+
+          // Redirect to dashboard
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 1500);
         } else {
-          message.style.color = "red";
-          message.textContent = data.message || "Invalid login";
+          message.className = 'message error';
+          message.textContent = data.message || "Invalid email or password";
+
+          // Reset button
+          loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+          loginBtn.disabled = false;
         }
       } catch (err) {
         console.error(err);
-        message.style.color = "red";
+        message.className = 'message error';
         message.textContent = "Server error. Please try again later.";
+
+        // Reset button
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+        loginBtn.disabled = false;
       }
     }
+
+    function showForgotPassword() {
+      alert('Forgot password feature coming soon! Please contact support at info@pulsefit.com');
+    }
+
+    // Mobile menu toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const nav = document.querySelector('.nav');
+
+    mobileMenuToggle?.addEventListener('click', function() {
+      nav.classList.toggle('active');
+      this.classList.toggle('active');
+    });
   </script>
 </body>
 </html>

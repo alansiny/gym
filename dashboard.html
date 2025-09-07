@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Member Dashboard - PulseFit Gym</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+      <div class="pulse-logo">
+        <i class="fas fa-dumbbell"></i>
+      </div>
+      <div class="loading-text">Loading Dashboard</div>
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/l.jpg" alt="PulseFit Logo" class="logo">
+      <div class="brand-text">
+        <h1>PULSE FIT <span class="gym-text">GYM</span></h1>
+        <p class="tagline">Member Dashboard</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+      <a href="facilities.html" class="nav-link"><i class="fas fa-dumbbell"></i> Facilities</a>
+      <a href="plans.html" class="nav-link"><i class="fas fa-credit-card"></i> Plans</a>
+      <a href="contact.html" class="nav-link"><i class="fas fa-phone"></i> Contact</a>
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <div class="welcome-content">
+        <div class="welcome-text">
+          <h2>Welcome back, <span id="memberName" class="gradient-text">Member</span>!</h2>
+          <p>Ready to crush your fitness goals today?</p>
+        </div>
+        <div class="member-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section class="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="stat-content">
+          <h3 id="workoutsThisMonth">0</h3>
+          <p>Workouts This Month</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-fire"></i>
+        </div>
+        <div class="stat-content">
+          <h3 id="caloriesBurned">0</h3>
+          <p>Calories Burned</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-trophy"></i>
+        </div>
+        <div class="stat-content">
+          <h3 id="goalsAchieved">0</h3>
+          <p>Goals Achieved</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content">
+          <h3 id="membershipDays">0</h3>
+          <p>Days as Member</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-grid">
+      <!-- Member Profile Card -->
+      <section class="dashboard-card profile-card">
+        <div class="card-header">
+          <h3><i class="fas fa-user"></i> Member Profile</h3>
+          <button class="edit-btn" onclick="editProfile()">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+        </div>
+        <div class="profile-content">
+          <div class="profile-info">
+            <div class="info-item">
+              <label>Full Name:</label>
+              <span id="profileName">Loading...</span>
+            </div>
+            <div class="info-item">
+              <label>Email:</label>
+              <span id="profileEmail">Loading...</span>
+            </div>
+            <div class="info-item">
+              <label>Membership Plan:</label>
+              <span id="profilePlan" class="plan-badge">Loading...</span>
+            </div>
+            <div class="info-item">
+              <label>Join Date:</label>
+              <span id="profileJoinDate">Loading...</span>
+            </div>
+            <div class="info-item">
+              <label>Member ID:</label>
+              <span id="profileMemberId">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coach Information Card -->
+      <section class="dashboard-card coach-card">
+        <div class="card-header">
+          <h3><i class="fas fa-user-tie"></i> Your Personal Coach</h3>
+        </div>
+        <div class="coach-content">
+          <div class="coach-avatar">
+            <img id="coachPhoto" src="https://via.placeholder.com/80x80?text=Coach" alt="Coach Photo">
+          </div>
+          <div class="coach-info">
+            <h4 id="coachName">Loading...</h4>
+            <p id="coachSpecialty">Loading...</p>
+            <div class="coach-contact">
+              <p><i class="fas fa-phone"></i> <span id="coachPhone">Loading...</span></p>
+              <p><i class="fas fa-envelope"></i> <span id="coachEmail">Loading...</span></p>
+            </div>
+            <div class="coach-actions">
+              <button class="btn btn-primary" onclick="scheduleSession()">
+                <i class="fas fa-calendar-plus"></i> Schedule Session
+              </button>
+              <button class="btn btn-outline" onclick="messageCoach()">
+                <i class="fas fa-message"></i> Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Current Workout Plan -->
+      <section class="dashboard-card workout-card">
+        <div class="card-header">
+          <h3><i class="fas fa-dumbbell"></i> Current Workout Plan</h3>
+          <button class="view-all-btn" onclick="viewAllWorkouts()">
+            <i class="fas fa-external-link-alt"></i> View All
+          </button>
+        </div>
+        <div class="workout-content">
+          <div class="workout-plan-header">
+            <h4 id="workoutPlanName">Loading...</h4>
+            <span id="workoutPlanDuration" class="duration-badge">Loading...</span>
+          </div>
+          <div class="workout-description">
+            <p id="workoutPlanDescription">Loading workout plan details...</p>
+          </div>
+          <div class="workout-schedule" id="workoutSchedule">
+            <!-- Workout schedule will be loaded here -->
+          </div>
+          <div class="workout-actions">
+            <button class="btn btn-primary" onclick="startWorkout()">
+              <i class="fas fa-play"></i> Start Today's Workout
+            </button>
+            <button class="btn btn-outline" onclick="viewProgress()">
+              <i class="fas fa-chart-line"></i> View Progress
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nutrition Plan -->
+      <section class="dashboard-card nutrition-card">
+        <div class="card-header">
+          <h3><i class="fas fa-apple-alt"></i> Nutrition Plan</h3>
+        </div>
+        <div class="nutrition-content">
+          <div class="nutrition-summary">
+            <div class="nutrition-item">
+              <span class="nutrition-label">Daily Calories:</span>
+              <span id="dailyCalories" class="nutrition-value">Loading...</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-label">Protein:</span>
+              <span id="dailyProtein" class="nutrition-value">Loading...</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-label">Carbs:</span>
+              <span id="dailyCarbs" class="nutrition-value">Loading...</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-label">Fats:</span>
+              <span id="dailyFats" class="nutrition-value">Loading...</span>
+            </div>
+          </div>
+          <div class="nutrition-actions">
+            <button class="btn btn-primary" onclick="viewMealPlan()">
+              <i class="fas fa-utensils"></i> View Meal Plan
+            </button>
+            <button class="btn btn-outline" onclick="logMeal()">
+              <i class="fas fa-plus"></i> Log Meal
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="dashboard-card activity-card">
+        <div class="card-header">
+          <h3><i class="fas fa-history"></i> Recent Activity</h3>
+        </div>
+        <div class="activity-content">
+          <div class="activity-list" id="activityList">
+            <!-- Recent activities will be loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming Sessions -->
+      <section class="dashboard-card sessions-card">
+        <div class="card-header">
+          <h3><i class="fas fa-calendar-alt"></i> Upcoming Sessions</h3>
+        </div>
+        <div class="sessions-content">
+          <div class="sessions-list" id="sessionsList">
+            <!-- Upcoming sessions will be loaded here -->
+          </div>
+          <div class="sessions-actions">
+            <button class="btn btn-primary" onclick="bookSession()">
+              <i class="fas fa-plus"></i> Book New Session
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
