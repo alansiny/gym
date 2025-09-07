@@ -23,16 +23,50 @@
 
   <main class="container narrow">
     <h2>Member login</h2>
-    <form class="form" onsubmit="event.preventDefault(); alert('Demo: logged in');">
-      <label>Email<input type="email" required></label>
-      <label>Password<input type="password" required></label>
+    <form class="form" onsubmit="return login(event);">
+      <label>Email<input type="email" id="email" required></label>
+      <label>Password<input type="password" id="password" required></label>
       <button class="btn" type="submit">Login</button>
     </form>
+    <p id="login-message" style="color:red; margin-top:10px;"></p>
   </main>
 
   <footer class="site-footer">
     <div>© 2025 PulseFit Gym</div>
   </footer>
-<script src="script.js"></script>
+
+  <script>
+    async function login(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("login-message");
+
+      try {
+        const res = await fetch("http://localhost:5000/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          message.style.color = "green";
+          message.textContent = "Welcome " + data.user.EMAIL;
+          // Optionally redirect
+          // window.location.href = "dashboard.html";
+        } else {
+          message.style.color = "red";
+          message.textContent = data.message || "Invalid login";
+        }
+      } catch (err) {
+        console.error(err);
+        message.style.color = "red";
+        message.textContent = "Server error. Please try again later.";
+      }
+    }
+  </script>
 </body>
 </html>

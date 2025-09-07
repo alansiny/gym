@@ -1,11 +1,24 @@
-
-function handleContact(e){
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const name = document.getElementById('name').value;
-  const email = document.getElementById('email').value;
-  const msg = document.getElementById('message').value;
-  document.getElementById('msgSent').classList.remove('hidden');
-  // Demo: in a real site you'd send this to a backend or use Formspree / Netlify forms.
-  console.log('Contact sent:', {name,email,msg});
-  setTimeout(()=>{ alert('Demo: message prepared to send (client-only).'); }, 200);
-}
+
+  const data = {
+    full_name: document.getElementById("fullName").value,
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value,
+    plan: document.getElementById("plan").value
+  };
+
+  try {
+    const res = await fetch("http://localhost:5000/api/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    alert(result.message);
+  } catch (err) {
+    console.error(err);
+    alert("Signup failed. Please try again.");
+  }
+});

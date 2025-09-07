@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Sign Up — PulseFit Gym</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up — PulseFit Gym</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
@@ -14,25 +14,28 @@
     </div>
     <nav class="nav">
       <a href="index.html">Home</a>
-      <a href="facilities.html">Facilities</a>
-      <a href="plans.html">Membership Plans</a>
-      <a href="contact.html">Contact</a>
       <a href="signup.html" class="cta">Sign Up</a>
     </nav>
   </header>
 
   <main class="container narrow">
     <h2>Create an account</h2>
-    <form class="form" onsubmit="event.preventDefault(); alert('Demo: account created');">
-      <label>Full name<input type="text" required></label>
-      <label>Email<input type="email" required></label>
-      <label>Password<input type="password" required></label>
+    <form id="signupForm" class="form">
+      <label>Full name
+        <input type="text" id="fullName" required>
+      </label>
+      <label>Email
+        <input type="email" id="email" required>
+      </label>
+      <label>Password
+        <input type="password" id="password" required>
+      </label>
       <label>Choose Plan
-        <select>
-          <option>Monthly - ₹1,999</option>
-          <option>Quarterly - ₹5,399</option>
-          <option>Half-Yearly - ₹9,499</option>
-          <option>Yearly - ₹16,999</option>
+        <select id="plan">
+          <option value="Monthly">Monthly - ₹1,999</option>
+          <option value="Quarterly">Quarterly - ₹5,399</option>
+          <option value="Half-Yearly">Half-Yearly - ₹9,499</option>
+          <option value="Yearly">Yearly - ₹16,999</option>
         </select>
       </label>
       <button class="btn" type="submit">Sign Up</button>
@@ -42,6 +45,8 @@
   <footer class="site-footer">
     <div>© 2025 PulseFit Gym</div>
   </footer>
-<script src="script.js"></script>
+   <script src="signup.js"></script>
+
+  <script src="signup.js"></script>
 </body>
 </html>
